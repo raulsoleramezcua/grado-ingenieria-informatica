@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 820" font-family="Helvetica, Arial, sans-serif">
+  <title>Escenarios de despliegue del intermediario ActiveMQ para la práctica en pareja</title>
+  <desc>Cuatro escenarios de despliegue del broker ActiveMQ: desarrollo individual, broker compartido en red local, broker compartido por Internet y servidor de entrega de la asignatura.</desc>
+
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333"/>
+    </marker>
+    <marker id="flechaRoja" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c0392b"/>
+    </marker>
+    <style>
+      .titulo     { font-size: 22px; font-weight: bold; fill: #1a1a1a; }
+      .subtitulo  { font-size: 16px; font-weight: bold; fill: #1a1a1a; }
+      .cuerpo     { font-size: 12px; fill: #1a1a1a; }
+      .code       { font-family: "Courier New", monospace; font-size: 11px; fill: #222; }
+      .etiqueta   { font-size: 11px; fill: #555; }
+      .broker     { fill: #fff3cd; stroke: #e0a800; stroke-width: 2; }
+      .alumno     { fill: #d6eaff; stroke: #2c6fbb; stroke-width: 2; }
+      .servidor   { fill: #e4d6ff; stroke: #6c3cb8; stroke-width: 2; }
+      .tunel      { fill: #d4edda; stroke: #28a745; stroke-width: 2; stroke-dasharray: 6 4; }
+      .panel      { fill: #fafafa; stroke: #bbb; stroke-width: 1; }
+      .no         { stroke: #c0392b; stroke-width: 3; }
+    </style>
+  </defs>
+
+  <!-- Fondo blanco explícito para garantizar legibilidad en temas oscuros -->
+  <rect width="1000" height="820" fill="#ffffff"/>
+
+  <!-- Título general -->
+  <text x="500" y="30" text-anchor="middle" class="titulo">Escenarios de despliegue del intermediario ActiveMQ</text>
+  <text x="500" y="52" text-anchor="middle" class="etiqueta">Opciones de configuración para la práctica en pareja</text>
+
+  <!-- ════════ Escenario A — Desarrollo individual ════════ -->
+  <rect x="20" y="80" width="470" height="330" rx="8" class="panel"/>
+  <text x="255" y="108" text-anchor="middle" class="subtitulo">A · Desarrollo individual</text>
+  <text x="255" y="126" text-anchor="middle" class="etiqueta">Cada miembro con su propio broker local — exploración inicial</text>
+
+  <!-- Alumno 1 -->
+  <rect x="50" y="150" width="170" height="220" rx="6" class="alumno"/>
+  <text x="135" y="172" text-anchor="middle" class="cuerpo" font-weight="bold">Máquina alumno 1</text>
+  <rect x="70" y="188" width="130" height="60" rx="4" fill="#fff" stroke="#2c6fbb"/>
+  <text x="135" y="208" text-anchor="middle" class="cuerpo">App Java</text>
+  <text x="135" y="224" text-anchor="middle" class="code">tcp://localhost</text>
+  <text x="135" y="240" text-anchor="middle" class="code">:61616</text>
+  <rect x="70" y="280" width="130" height="70" rx="4" class="broker"/>
+  <text x="135" y="300" text-anchor="middle" class="cuerpo" font-weight="bold">ActiveMQ</text>
+  <text x="135" y="317" text-anchor="middle" class="etiqueta">Docker local</text>
+  <text x="135" y="333" text-anchor="middle" class="code">:61616 · :8161</text>
+  <line x1="135" y1="250" x2="135" y2="278" stroke="#333" stroke-width="1.5" marker-end="url(#flecha)"/>
+
+  <!-- Alumno 2 -->
+  <rect x="290" y="150" width="170" height="220" rx="6" class="alumno"/>
+  <text x="375" y="172" text-anchor="middle" class="cuerpo" font-weight="bold">Máquina alumno 2</text>
+  <rect x="310" y="188" width="130" height="60" rx="4" fill="#fff" stroke="#2c6fbb"/>
+  <text x="375" y="208" text-anchor="middle" class="cuerpo">App Java</text>
+  <text x="375" y="224" text-anchor="middle" class="code">tcp://localhost</text>
+  <text x="375" y="240" text-anchor="middle" class="code">:61616</text>
+  <rect x="310" y="280" width="130" height="70" rx="4" class="broker"/>
+  <text x="375" y="300" text-anchor="middle" class="cuerpo" font-weight="bold">ActiveMQ</text>
+  <text x="375" y="317" text-anchor="middle" class="etiqueta">Docker local</text>
+  <text x="375" y="333" text-anchor="middle" class="code">:61616 · :8161</text>
+  <line x1="375" y1="250" x2="375" y2="278" stroke="#333" stroke-width="1.5" marker-end="url(#flecha)"/>
+
+  <!-- Separador rojo entre alumnos: sin comunicación -->
+  <line x1="230" y1="220" x2="280" y2="220" class="no"/>
+  <line x1="240" y1="210" x2="270" y2="230" class="no"/>
+  <line x1="240" y1="230" x2="270" y2="210" class="no"/>
+  <text x="255" y="262" text-anchor="middle" class="etiqueta" fill="#c0392b">sin comunicación</text>
+
+  <text x="255" y="395" text-anchor="middle" class="etiqueta" font-style="italic">Útil para aprender; no sirve para probar la solución completa en pareja.</text>
+
+  <!-- ════════ Escenario B — Red local (LAN) ════════ -->
+  <rect x="510" y="80" width="470" height="330" rx="8" class="panel"/>
+  <text x="745" y="108" text-anchor="middle" class="subtitulo">B · Broker compartido en red local</text>
+  <text x="745" y="126" text-anchor="middle" class="etiqueta">Misma red Wi-Fi (casa, residencia, laboratorio)</text>
+
+  <!-- Alumno 1 (hospeda) -->
+  <rect x="540" y="150" width="180" height="235" rx="6" class="alumno"/>
+  <text x="630" y="172" text-anchor="middle" class="cuerpo" font-weight="bold">Alumno 1 · hospeda</text>
+  <rect x="560" y="190" width="140" height="60" rx="4" fill="#fff" stroke="#2c6fbb"/>
+  <text x="630" y="210" text-anchor="middle" class="cuerpo">App Java</text>
+  <text x="630" y="226" text-anchor="middle" class="code">tcp://localhost</text>
+  <text x="630" y="242" text-anchor="middle" class="code">:61616</text>
+  <rect x="560" y="270" width="140" height="70" rx="4" class="broker"/>
+  <text x="630" y="290" text-anchor="middle" class="cuerpo" font-weight="bold">ActiveMQ</text>
+  <text x="630" y="307" text-anchor="middle" class="etiqueta">Docker local</text>
+  <text x="630" y="323" text-anchor="middle" class="code">:61616 (LAN)</text>
+  <text x="630" y="358" text-anchor="middle" class="code">IP: 192.168.1.50</text>
+  <text x="630" y="374" text-anchor="middle" class="etiqueta">firewall: abrir 61616</text>
+  <line x1="630" y1="252" x2="630" y2="268" stroke="#333" stroke-width="1.5" marker-end="url(#flecha)"/>
+
+  <!-- Alumno 2 (conecta) -->
+  <rect x="790" y="150" width="180" height="235" rx="6" class="alumno"/>
+  <text x="880" y="172" text-anchor="middle" class="cuerpo" font-weight="bold">Alumno 2 · conecta</text>
+  <rect x="810" y="220" width="140" height="70" rx="4" fill="#fff" stroke="#2c6fbb"/>
+  <text x="880" y="240" text-anchor="middle" class="cuerpo">App Java</text>
+  <text x="880" y="258" text-anchor="middle" class="code">tcp://192.168.1.50</text>
+  <text x="880" y="276" text-anchor="middle" class="code">:61616</text>
+
+  <!-- Flecha LAN: Alumno 2 → broker de Alumno 1 -->
+  <line x1="810" y1="255" x2="703" y2="300" stroke="#333" stroke-width="1.5" marker-end="url(#flecha)"/>
+  <text x="760" y="265" text-anchor="middle" class="etiqueta">LAN</text>
+
+  <text x="745" y="400" text-anchor="middle" class="etiqueta" font-style="italic">El broker acepta conexiones en 0.0.0.0:61616 y queda accesible a toda la red.</text>
+
+  <!-- ════════ Escenario C — Internet (túnel) ════════ -->
+  <rect x="20" y="430" width="470" height="370" rx="8" class="panel"/>
+  <text x="255" y="458" text-anchor="middle" class="subtitulo">C · Broker compartido por Internet</text>
+  <text x="255" y="476" text-anchor="middle" class="etiqueta">Miembros en redes distintas — mediante túnel seguro</text>
+
+  <!-- Alumno 1 · hospeda (mismo esquema que A, B, D: App Java + broker) -->
+  <rect x="45" y="500" width="140" height="170" rx="6" class="alumno"/>
+  <text x="115" y="522" text-anchor="middle" class="cuerpo" font-weight="bold">Alumno 1 · hospeda</text>
+  <rect x="60" y="540" width="110" height="60" rx="4" fill="#fff" stroke="#2c6fbb"/>
+  <text x="115" y="560" text-anchor="middle" class="cuerpo">App Java</text>
+  <text x="115" y="576" text-anchor="middle" class="code">tcp://localhost</text>
+  <text x="115" y="592" text-anchor="middle" class="code">:61616</text>
+  <rect x="60" y="615" width="110" height="50" rx="4" class="broker"/>
+  <text x="115" y="633" text-anchor="middle" class="cuerpo" font-weight="bold">ActiveMQ</text>
+  <text x="115" y="651" text-anchor="middle" class="etiqueta">Docker · :61616</text>
+  <line x1="115" y1="602" x2="115" y2="613" stroke="#333" stroke-width="1.5" marker-end="url(#flecha)"/>
+
+  <!-- Túnel -->
+  <rect x="200" y="530" width="120" height="140" rx="8" class="tunel"/>
+  <text x="260" y="552" text-anchor="middle" class="cuerpo" font-weight="bold">Túnel seguro</text>
+  <text x="260" y="572" text-anchor="middle" class="etiqueta">Tailscale (VPN)</text>
+  <text x="260" y="588" text-anchor="middle" class="etiqueta">ngrok TCP</text>
+  <text x="260" y="604" text-anchor="middle" class="etiqueta">Cloudflared</text>
+  <text x="260" y="630" text-anchor="middle" class="etiqueta" font-style="italic">Expone :61616</text>
+  <text x="260" y="646" text-anchor="middle" class="etiqueta" font-style="italic">a Internet vía</text>
+  <text x="260" y="662" text-anchor="middle" class="etiqueta" font-style="italic">dirección pública</text>
+
+  <!-- Alumno 2 · conecta (caja de estructura análoga al resto de escenarios) -->
+  <rect x="335" y="500" width="140" height="170" rx="6" class="alumno"/>
+  <text x="405" y="522" text-anchor="middle" class="cuerpo" font-weight="bold">Alumno 2 · conecta</text>
+  <rect x="350" y="540" width="110" height="60" rx="4" fill="#fff" stroke="#2c6fbb"/>
+  <text x="405" y="560" text-anchor="middle" class="cuerpo">App Java</text>
+  <text x="405" y="576" text-anchor="middle" class="code">tcp://100.x.y.z</text>
+  <text x="405" y="592" text-anchor="middle" class="code">:61616</text>
+  <text x="405" y="630" text-anchor="middle" class="etiqueta" font-style="italic">IP proporcionada</text>
+  <text x="405" y="646" text-anchor="middle" class="etiqueta" font-style="italic">por el túnel</text>
+
+  <!-- Flechas del túnel (dirección cliente → broker, coherente con el resto de escenarios):
+       1) App Java del Alumno 2 → Túnel (parte del borde izquierdo de App Java y apunta al Túnel)
+       2) Túnel → ActiveMQ del Alumno 1 (parte del borde izquierdo del Túnel y apunta al broker) -->
+  <line x1="348" y1="570" x2="322" y2="570" stroke="#333" stroke-width="1.5" marker-end="url(#flecha)"/>
+  <line x1="198" y1="640" x2="172" y2="640" stroke="#333" stroke-width="1.5" marker-end="url(#flecha)"/>
+
+  <text x="255" y="710" text-anchor="middle" class="etiqueta">El túnel reexpone el broker local con una dirección pública estable.</text>
+  <text x="255" y="730" text-anchor="middle" class="etiqueta" font-style="italic">Recomendado: Tailscale (gratuito, cifrado, sin abrir puertos del router).</text>
+
+  <!-- ════════ Escenario D — Servidor de la asignatura ════════ -->
+  <rect x="510" y="430" width="470" height="370" rx="8" class="panel"/>
+  <text x="745" y="458" text-anchor="middle" class="subtitulo">D · Servidor de entrega de la asignatura</text>
+  <text x="745" y="476" text-anchor="middle" class="etiqueta">Configuración OBLIGATORIA antes de entregar</text>
+
+  <!-- Alumno 1 -->
+  <rect x="540" y="520" width="170" height="75" rx="6" class="alumno"/>
+  <text x="625" y="545" text-anchor="middle" class="cuerpo" font-weight="bold">Alumno 1</text>
+  <rect x="560" y="555" width="130" height="30" rx="4" fill="#fff" stroke="#2c6fbb"/>
+  <text x="625" y="574" text-anchor="middle" class="cuerpo">App Java</text>
+
+  <!-- Alumno 2 -->
+  <rect x="540" y="615" width="170" height="75" rx="6" class="alumno"/>
+  <text x="625" y="640" text-anchor="middle" class="cuerpo" font-weight="bold">Alumno 2</text>
+  <rect x="560" y="650" width="130" height="30" rx="4" fill="#fff" stroke="#2c6fbb"/>
+  <text x="625" y="669" text-anchor="middle" class="cuerpo">App Java</text>
+
+  <!-- Servidor -->
+  <rect x="790" y="545" width="170" height="130" rx="6" class="servidor"/>
+  <text x="875" y="570" text-anchor="middle" class="cuerpo" font-weight="bold">ActiveMQ</text>
+  <text x="875" y="587" text-anchor="middle" class="cuerpo" font-weight="bold">de la asignatura</text>
+  <text x="875" y="615" text-anchor="middle" class="code">sinbad2.ujaen.es</text>
+  <text x="875" y="632" text-anchor="middle" class="code">:8030</text>
+  <text x="875" y="657" text-anchor="middle" class="etiqueta">sin usuario/contraseña</text>
+
+  <!-- Flechas -->
+  <line x1="710" y1="570" x2="788" y2="595" stroke="#333" stroke-width="1.5" marker-end="url(#flecha)"/>
+  <line x1="710" y1="650" x2="788" y2="630" stroke="#333" stroke-width="1.5" marker-end="url(#flecha)"/>
+
+  <text x="745" y="735" text-anchor="middle" class="cuerpo">La entrega final debe ejecutarse contra este servidor.</text>
+  <text x="745" y="755" text-anchor="middle" class="etiqueta">Cambiar únicamente la constante</text>
+  <text x="745" y="772" text-anchor="middle" class="code">URL_BROKER = URL_BROKER_REMOTO</text>
+  <text x="745" y="790" text-anchor="middle" class="etiqueta" font-style="italic">en la clase Constantes antes de generar la entrega.</text>
+</svg>

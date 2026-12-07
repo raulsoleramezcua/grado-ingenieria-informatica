@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<VBox fx:id="rootVBox" alignment="TOP_CENTER" prefHeight="840.0" prefWidth="1610.0" spacing="20" styleClass="root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.proyectomultimedia.JuegoUnJugadorController">
+
+   <children>
+
+      <!-- Botón salir alineado izquierda -->
+      <HBox alignment="TOP_LEFT" prefHeight="62.0" prefWidth="764.0">
+         <padding>
+            <Insets bottom="10" left="10" right="10" top="10" />
+         </padding>
+         <children>
+            <Button fx:id="botonSalir" onAction="#cancelarPartida" styleClass="boton-atras" text="Salir" />
+         </children>
+      </HBox>
+
+      <!-- Contenido central agrupado -->
+      <VBox alignment="CENTER" spacing="30">
+
+         <!-- Cronómetro y tiempo -->
+         <HBox alignment="CENTER" spacing="15">
+            <Text styleClass="label" text="Siguiente pregunta:" fill="white">
+               <font><Font size="24.0" /></font>
+            </Text>
+            <ImageView fx:id="imagenCronometro" fitHeight="85.0" fitWidth="85.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../../../../Multimedia/cronometro.png" />
+               </image>
+            </ImageView>
+            <Text fx:id="contadorTiempo" styleClass="label" text="00" fill="white">
+               <font><Font size="24.0" /></font>
+            </Text>
+         </HBox>
+
+         <!-- Preguntas restantes -->
+         <HBox alignment="CENTER" spacing="10">
+            <Text styleClass="label" text="Preguntas restantes" fill="white">
+               <font><Font name="Segoe UI" size="18.0" /></font>
+            </Text>
+            <Text id="numPregunta" fx:id="numRestantes" text="30" fill="white">
+               <font><Font name="Segoe UI" size="18.0" /></font>
+            </Text>
+         </HBox>
+         <Separator prefHeight="57.0" prefWidth="1610.0" visible="false" />
+
+         <!-- Jugador -->
+         <VBox alignment="CENTER" spacing="5">
+   
+            <!-- Barra de progreso vertical -->
+            <ProgressBar fx:id="barra" prefHeight="20" prefWidth="200.0" progress="0.0" rotate="270.0" styleClass="barra-progreso" />
+            <Separator prefHeight="94.0" prefWidth="1610.0" visible="false" />
+            <Circle fx:id="circuloJugador" fill="DODGERBLUE" radius="26.0" stroke="BLACK" strokeType="INSIDE" />
+            <Text styleClass="label" text="Jugador" fill="white">
+               <font><Font name="Segoe UI" size="12.0" /></font>
+            </Text>
+         </VBox>
+
+      </VBox>
+   </children>
+</VBox>

@@ -1,0 +1,18 @@
+Raúl Soler Amezcua.
+1)Se usa un mapa para definir la relación entre AgenciaDeViajes y PlanViaje debido a que cada plan de viaje tiene un id por lo que buscar
+en un mapa sería muy eficiente.
+Se usa un mapa para definir la relación entre AgenciaViajes y CholloPlan debido a que se van a realizar busquedas y cada agencia tiene un
+id único.
+Se usa un mapa para definir la relación entre PlanViaje y CholloPlan debido a que un plan de viaje también tiene un id único y se van a 
+realizar búsquedas de este.
+Se usa una lista para definir la relación entre usuario y CholloPlan debido a que no se van a realizar búsquedas del usuario.
+
+2)Sugiero que para la relación entre usuario y CholloPlan podría usarse un vector debido a que solo vamos a insertar usuarios y no se 
+van a realizar borrados en el medio,si se busca un usuario tendría la misma eficiencia que la lista,creo que si el alias pudiese repetirse,
+es decir,que varios usuarios tuviesen el mismo alias podría usarse un multimapa,si no pudieran repetirse usaría un mapa, también podría
+usarse una lista doblemente enlazada si se realizasen borrados en el medio ya que esta sería muy eficiente en esta tarea con respecto al
+vector y a la lista simple.
+
+Para las demás relaciones,creo que debido a que se van a realizar gran número de búsquedas creo que las únicas opciones serían un mapa o 
+un multimapa debido a que esas clases poseen un id único y en estas estructuras de datos se realizarían las búsquedas de una forma muy 
+eficiente en comparación con una lista,un vector...

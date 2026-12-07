@@ -1,0 +1,7 @@
+¿Qué animal emite este sonido?
+Vaca
+Gallo
+Perro
+Cerdo
+2
+71_Gallo

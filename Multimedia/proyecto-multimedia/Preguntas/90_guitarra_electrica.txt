@@ -1,0 +1,7 @@
+¿Qué instrumento está tocando?
+Guitarra eléctrica
+Bajo
+Violín
+Batería
+1
+90_guitarra_electrica

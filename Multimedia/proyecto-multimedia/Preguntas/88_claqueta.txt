@@ -1,0 +1,7 @@
+¿Qué objeto cinematográfico aparece en el video?
+Micrófono
+Cámara
+Claqueta
+Proyector
+3
+88_claqueta

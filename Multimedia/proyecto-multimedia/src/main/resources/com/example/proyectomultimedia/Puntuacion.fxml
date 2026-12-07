@@ -1,0 +1,12 @@
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<AnchorPane fx:id="root" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.proyectomultimedia.PuntuacionController"
+            prefWidth="400" prefHeight="250">
+    <VBox alignment="CENTER" spacing="20" layoutX="50" layoutY="40" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0">
+        <Label text="¡Has terminado!" fx:id="tituloLabel" />
+        <Label fx:id="puntuacionLabel" text="Tu puntuación: 0 / 0"/>
+        <Button text="Volver al menú" onAction="#volverMenu"/>
+    </VBox>
+</AnchorPane>

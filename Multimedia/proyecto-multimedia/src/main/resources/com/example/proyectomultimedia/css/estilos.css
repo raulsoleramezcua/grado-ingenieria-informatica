@@ -1,0 +1,120 @@
+.root {
+    -fx-background-color: #1e1e2f;
+    -fx-font-family: "Segoe UI", "Roboto", sans-serif;
+}
+
+/* Títulos y preguntas */
+.label {
+    -fx-text-fill: #f0f0f0;
+    -fx-font-size: 18px;
+}
+
+/* Pregunta número */
+#numPregunta {
+    -fx-text-fill: #62c1ff;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* Pregunta principal */
+#preguntaLabel {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* Botones de respuesta */
+.button {
+    -fx-background-radius: 12;
+    -fx-background-color: #ffffff;
+    -fx-border-radius: 12;
+    -fx-border-color: #62c1ff;
+    -fx-text-fill: #1e1e2f;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 20;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 4, 0.3, 0, 2);
+    -fx-transition: all 0.3s ease-in-out;
+}
+
+.button:hover {
+    -fx-background-color: #62c1ff;
+    -fx-text-fill: white;
+}
+
+.button:focused {
+    -fx-background-color: #62c1ff;
+    -fx-text-fill: white;
+    -fx-border-color: #3aa5d6;
+}
+
+/* Estilo del video (MediaView/ImageView) */
+.media-view {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 12, 0.5, 0, 4);
+    -fx-border-radius: 15;
+    -fx-background-radius: 15;
+}
+.boton-seleccion {
+    -fx-background-color: linear-gradient(to bottom, #2196F3, #1976D2);
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-pref-width: 150px;
+    -fx-pref-height: 100px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0.2, 0, 2);
+    -fx-transition: all 0.3s ease;
+}
+.boton-seleccion:hover {
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-background-color: #66BB6A;
+}
+.boton-principal {
+    -fx-background-color: linear-gradient(to bottom, #2196F3, #1976D2);
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12px;
+    -fx-padding: 10 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0.3, 0, 2);
+}
+
+.boton-principal:hover {
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-background-color: #42A5F5;
+}
+.color-picker {
+    -fx-background-color: #424242;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #9e9e9e;
+    -fx-border-width: 1;
+}
+
+.color-picker .color-picker-label {
+    -fx-text-fill: white;
+}
+.boton-atras {
+    -fx-background-color: #d32f2f;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 30;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(one-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);
+    -fx-border-color: transparent;
+    -fx-border-radius: 30;
+    -fx-transition: all 0.3s ease;
+}
+
+.boton-atras:hover {
+    -fx-background-color: #b71c1c;
+}
+

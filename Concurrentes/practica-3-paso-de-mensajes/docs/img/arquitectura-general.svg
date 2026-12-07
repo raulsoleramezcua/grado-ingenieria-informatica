@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 810" font-family="Helvetica, Arial, sans-serif">
+  <title>Arquitectura teórica del sistema de gestión de E/S</title>
+  <desc>Arquitectura cliente/servidor centralizada: N clientes envían peticiones con prioridad a tres buzones físicos; un ServidorES central enruta a los gestores de tres recursos (disco, impresora, red); los gestores devuelven la respuesta al ServidorES por un buzón compartido; el ServidorES distribuye cada respuesta al buzón privado del cliente solicitante. Toda la comunicación es por paso de mensajes asíncronos.</desc>
+
+  <defs>
+    <marker id="flReq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333"/>
+    </marker>
+    <marker id="flResp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6c3cb8"/>
+    </marker>
+    <style>
+      .titulo     { font-size: 21px; font-weight: bold; fill: #1a1a1a; }
+      .subtitulo  { font-size: 14px; font-weight: bold; fill: #1a1a1a; }
+      .bandaHead  { font-size: 12px; font-weight: bold; fill: #444; letter-spacing: 0.6px; }
+      .cuerpo     { font-size: 12px; fill: #1a1a1a; }
+      .etiqueta   { font-size: 11px; fill: #555; }
+      .colHead    { font-size: 11px; font-weight: bold; fill: #444; letter-spacing: 0.5px; }
+
+      .cliente    { fill: #d6eaff; stroke: #2c6fbb; stroke-width: 2; }
+      .buzon      { fill: #fff3cd; stroke: #e0a800; stroke-width: 1.8; }
+      .buzonAlta  { fill: #ffe0c2; stroke: #d35400; stroke-width: 2.3; }
+      .buzonBaja  { fill: #fffce6; stroke: #c9a227; stroke-width: 1.4; }
+      .buzonResp  { fill: #ece0ff; stroke: #6c3cb8; stroke-width: 1.8; }
+      .servidor   { fill: #e4d6ff; stroke: #6c3cb8; stroke-width: 2.5; }
+      .gestor     { fill: #d4edda; stroke: #28a745; stroke-width: 2; }
+      .interno    { fill: #ffffff; stroke: #28a745; stroke-width: 1; stroke-dasharray: 3 2; }
+      .bandaReq   { fill: #fafbff; stroke: none; }
+      .bandaResp  { fill: #f5f0ff; stroke: none; }
+      .legendBox  { fill: #fafafa; stroke: #bbb; stroke-width: 1; }
+      .divisorServ{ stroke: #6c3cb8; stroke-width: 1; stroke-dasharray: 5 4; opacity: 0.5; }
+    </style>
+  </defs>
+
+  <!-- Fondo blanco explícito -->
+  <rect width="1280" height="810" fill="#ffffff"/>
+
+  <!-- Bandas de fondo sutiles para separar visualmente los flujos -->
+  <rect x="10" y="95" width="1260" height="315" fill="#fafbff"/>
+  <rect x="10" y="425" width="1260" height="180" fill="#f5f0ff"/>
+
+  <!-- Título -->
+  <text x="640" y="30" text-anchor="middle" class="titulo">Arquitectura teórica del sistema de gestión de E/S</text>
+  <text x="640" y="52" text-anchor="middle" class="etiqueta">Cliente/servidor centralizado · paso de mensajes asíncronos · todos los intercambios pasan por el ServidorES</text>
+
+  <!-- Encabezados de columna -->
+  <text x="120" y="80"  text-anchor="middle" class="colHead">CLIENTES</text>
+  <text x="310" y="80"  text-anchor="middle" class="colHead">BUZONES DE PETICIÓN (PRIORIDAD)</text>
+  <text x="550" y="80"  text-anchor="middle" class="colHead">SERVIDOR CENTRAL</text>
+  <text x="790" y="80"  text-anchor="middle" class="colHead">BUZONES DE RECURSO</text>
+  <text x="1080" y="80" text-anchor="middle" class="colHead">GESTORES DE RECURSO</text>
+
+  <!-- Banda de petición (header, a la izquierda del todo para no interferir con cajas ni flechas) -->
+  <text x="120" y="112" text-anchor="middle" class="bandaHead">FLUJO DE PETICIÓN  ▸</text>
+
+  <!-- ================= CLIENTES (banda de petición) ================= -->
+  <rect x="40" y="130" width="160" height="60" rx="6" class="cliente"/>
+  <text x="120" y="165" text-anchor="middle" class="cuerpo" font-weight="bold">Cliente 1</text>
+
+  <rect x="40" y="220" width="160" height="60" rx="6" class="cliente"/>
+  <text x="120" y="255" text-anchor="middle" class="cuerpo" font-weight="bold">Cliente 2</text>
+
+  <text x="120" y="303" text-anchor="middle" class="etiqueta">· · ·</text>
+
+  <rect x="40" y="320" width="160" height="60" rx="6" class="cliente"/>
+  <text x="120" y="355" text-anchor="middle" class="cuerpo" font-weight="bold">Cliente N</text>
+
+  <!-- Hub del que parten las peticiones de un cliente hacia el buzón de su prioridad -->
+  <circle cx="210" cy="250" r="3.5" fill="#333"/>
+
+  <!-- ================= BUZONES DE PETICIÓN ================= -->
+  <rect x="230" y="130" width="190" height="60" rx="6" class="buzonAlta"/>
+  <text x="325" y="157" text-anchor="middle" class="cuerpo" font-weight="bold">buzón.peticiones.alta</text>
+  <text x="325" y="175" text-anchor="middle" class="etiqueta">prioridad alta</text>
+
+  <rect x="230" y="220" width="190" height="60" rx="6" class="buzon"/>
+  <text x="325" y="247" text-anchor="middle" class="cuerpo" font-weight="bold">buzón.peticiones.normal</text>
+  <text x="325" y="265" text-anchor="middle" class="etiqueta">prioridad normal</text>
+
+  <rect x="230" y="320" width="190" height="60" rx="6" class="buzonBaja"/>
+  <text x="325" y="347" text-anchor="middle" class="cuerpo" font-weight="bold">buzón.peticiones.baja</text>
+  <text x="325" y="365" text-anchor="middle" class="etiqueta">prioridad baja</text>
+
+  <!-- ================= SERVIDOR CENTRAL (alto, cubre ambas bandas) ================= -->
+  <rect x="450" y="125" width="200" height="475" rx="10" class="servidor"/>
+  <text x="550" y="355" text-anchor="middle" class="subtitulo">ServidorES</text>
+  <text x="550" y="375" text-anchor="middle" class="etiqueta">proceso centralizador</text>
+
+  <!-- ================= BUZONES DE RECURSO ================= -->
+  <rect x="680" y="130" width="200" height="60" rx="6" class="buzon"/>
+  <text x="780" y="165" text-anchor="middle" class="cuerpo" font-weight="bold">buzón.recurso.disco</text>
+
+  <rect x="680" y="220" width="200" height="60" rx="6" class="buzon"/>
+  <text x="780" y="255" text-anchor="middle" class="cuerpo" font-weight="bold">buzón.recurso.impresora</text>
+
+  <rect x="680" y="320" width="200" height="60" rx="6" class="buzon"/>
+  <text x="780" y="355" text-anchor="middle" class="cuerpo" font-weight="bold">buzón.recurso.red</text>
+
+  <!-- ================= GESTORES ================= -->
+  <rect x="920" y="130" width="330" height="60" rx="8" class="gestor"/>
+  <text x="1085" y="167" text-anchor="middle" class="subtitulo">GestorDisco</text>
+
+  <rect x="920" y="220" width="330" height="60" rx="8" class="gestor"/>
+  <text x="1085" y="257" text-anchor="middle" class="subtitulo">GestorImpresora</text>
+
+  <rect x="920" y="320" width="330" height="60" rx="8" class="gestor"/>
+  <text x="1085" y="357" text-anchor="middle" class="subtitulo">GestorRed</text>
+
+  <!-- ================= FLECHAS — FLUJO DE PETICIÓN ================= -->
+  <!-- Clientes → hub (3 segmentos verticales del hub hacia cada cliente) -->
+  <path d="M 200,160 L 210,160 L 210,250" fill="none" stroke="#333" stroke-width="1.4"/>
+  <path d="M 200,250 L 210,250" fill="none" stroke="#333" stroke-width="1.4"/>
+  <path d="M 200,350 L 210,350 L 210,250" fill="none" stroke="#333" stroke-width="1.4"/>
+
+  <!-- Hub → tres buzones de petición (fan-out) -->
+  <path d="M 210,250 L 215,160 L 228,160" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#flReq)"/>
+  <path d="M 210,250 L 228,250" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#flReq)"/>
+  <path d="M 210,250 L 215,350 L 228,350" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#flReq)"/>
+
+  <!-- Buzones petición → ServidorES (3 horizontales en niveles distintos) -->
+  <line x1="420" y1="160" x2="448" y2="160" stroke="#333" stroke-width="1.5" marker-end="url(#flReq)"/>
+  <line x1="420" y1="250" x2="448" y2="250" stroke="#333" stroke-width="1.5" marker-end="url(#flReq)"/>
+  <line x1="420" y1="350" x2="448" y2="350" stroke="#333" stroke-width="1.5" marker-end="url(#flReq)"/>
+
+  <!-- ServidorES → buzones recurso (3 horizontales) -->
+  <line x1="650" y1="160" x2="678" y2="160" stroke="#333" stroke-width="1.5" marker-end="url(#flReq)"/>
+  <line x1="650" y1="250" x2="678" y2="250" stroke="#333" stroke-width="1.5" marker-end="url(#flReq)"/>
+  <line x1="650" y1="350" x2="678" y2="350" stroke="#333" stroke-width="1.5" marker-end="url(#flReq)"/>
+
+  <!-- Buzones recurso → gestores -->
+  <line x1="880" y1="160" x2="918" y2="160" stroke="#333" stroke-width="1.5" marker-end="url(#flReq)"/>
+  <line x1="880" y1="250" x2="918" y2="250" stroke="#333" stroke-width="1.5" marker-end="url(#flReq)"/>
+  <line x1="880" y1="350" x2="918" y2="350" stroke="#333" stroke-width="1.5" marker-end="url(#flReq)"/>
+
+  <!-- ================= BANDA DE RESPUESTA ================= -->
+  <text x="120" y="448" text-anchor="middle" class="bandaHead">◂  FLUJO DE RESPUESTA</text>
+
+  <!-- Buzón privado por cliente -->
+  <rect x="230" y="480" width="190" height="60" rx="6" class="buzonResp"/>
+  <text x="325" y="507" text-anchor="middle" class="cuerpo" font-weight="bold" fill="#4b2383">buzón.respuestas[id]</text>
+  <text x="325" y="525" text-anchor="middle" class="etiqueta" fill="#4b2383">uno por cliente</text>
+
+  <!-- Buzón único de respuestas hacia el servidor -->
+  <rect x="680" y="480" width="550" height="60" rx="6" class="buzonResp"/>
+  <text x="955" y="515" text-anchor="middle" class="cuerpo" font-weight="bold" fill="#4b2383">buzón.respuestas.servidor</text>
+
+  <!-- ================= FLECHAS — FLUJO DE RESPUESTA ================= -->
+  <!-- Gestores → buzón.respuestas.servidor: salen por el centro del lateral derecho
+       de cada gestor, confluyen en una espina vertical común a la derecha de la columna
+       de gestores y entran por el centro del lateral derecho del buzón compartido. -->
+  <line x1="1250" y1="160" x2="1265" y2="160" stroke="#6c3cb8" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <line x1="1250" y1="250" x2="1265" y2="250" stroke="#6c3cb8" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <line x1="1250" y1="350" x2="1265" y2="350" stroke="#6c3cb8" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <!-- Espina vertical que une las tres aportaciones -->
+  <line x1="1265" y1="160" x2="1265" y2="510" stroke="#6c3cb8" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <!-- Entrada al buzón.respuestas.servidor por el centro de su lateral derecho -->
+  <line x1="1265" y1="510" x2="1232" y2="510" stroke="#6c3cb8" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#flResp)"/>
+  <!-- Nodos de unión en la espina -->
+  <circle cx="1265" cy="250" r="3" fill="#6c3cb8"/>
+  <circle cx="1265" cy="350" r="3" fill="#6c3cb8"/>
+
+  <!-- buzón.respuestas.servidor → ServidorES -->
+  <line x1="680" y1="510" x2="652" y2="510" stroke="#6c3cb8" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#flResp)"/>
+
+  <!-- ServidorES → buzón.respuestas[id] -->
+  <line x1="450" y1="510" x2="422" y2="510" stroke="#6c3cb8" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#flResp)"/>
+
+  <!-- buzón.respuestas[id] → clientes: salida por el lateral izquierdo del buzón,
+       rodeo por la izquierda de la columna de clientes y entrada por el centro
+       del lateral izquierdo de cada cliente. -->
+  <line x1="230" y1="510" x2="22" y2="510" stroke="#6c3cb8" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <line x1="22" y1="510" x2="22" y2="160" stroke="#6c3cb8" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <line x1="22" y1="160" x2="38" y2="160" stroke="#6c3cb8" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#flResp)"/>
+  <line x1="22" y1="250" x2="38" y2="250" stroke="#6c3cb8" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#flResp)"/>
+  <line x1="22" y1="350" x2="38" y2="350" stroke="#6c3cb8" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#flResp)"/>
+  <!-- Nodos de unión en la espina -->
+  <circle cx="22" cy="250" r="3" fill="#6c3cb8"/>
+  <circle cx="22" cy="350" r="3" fill="#6c3cb8"/>
+
+  <!-- ================= LEYENDA ================= -->
+  <rect x="30" y="625" width="1220" height="170" rx="6" class="legendBox"/>
+  <text x="45" y="648" class="subtitulo">Interfaz pública de buzones</text>
+  <text x="45" y="666" class="etiqueta" font-style="italic">Solo se publica la información mínima necesaria para el diseño de los tests. El comportamiento interno de cada componente es decisión del alumno.</text>
+
+  <text x="45" y="690" class="etiqueta">• <tspan font-weight="bold">buzón.peticiones.{alta, normal, baja}</tspan> — tres buzones, uno por prioridad. Cualquier cliente envía; solo el ServidorES recibe.</text>
+  <text x="45" y="708" class="etiqueta">• <tspan font-weight="bold">buzón.recurso.{disco, impresora, red}</tspan> — uno por recurso. Solo el ServidorES envía; solo el gestor correspondiente recibe.</text>
+  <text x="45" y="726" class="etiqueta">• <tspan font-weight="bold">buzón.respuestas.servidor</tspan> — único. Los tres gestores envían; solo el ServidorES recibe.</text>
+  <text x="45" y="744" class="etiqueta">• <tspan font-weight="bold">buzón.respuestas[id]</tspan> — uno por cliente. Solo el ServidorES envía; solo el cliente con identificador <tspan font-style="italic">id</tspan> recibe.</text>
+
+  <text x="45" y="772" class="etiqueta" font-style="italic">Flechas negras sólidas: flujo de petición (cliente → ServidorES → gestor).   Flechas moradas discontinuas: flujo de respuesta (gestor → ServidorES → cliente).</text>
+</svg>

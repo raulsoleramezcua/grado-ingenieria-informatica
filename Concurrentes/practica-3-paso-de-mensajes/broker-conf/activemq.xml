@@ -1,0 +1,140 @@
+<!--
+    Configuración del intermediario ActiveMQ para la Práctica 3.
+    (Simulación de un sistema de gestión de E/S con paso de mensajes y JMS)
+
+    Características principales de esta configuración base:
+    ─────────────────────────────────────────────────────────
+    1. Limpieza automática de destinos inactivos cada 10 segundos.
+    2. Los destinos (colas y temas) sin actividad durante 30 segundos
+       se eliminan automáticamente del intermediario.
+    3. Los mensajes tienen un tiempo de vida (TTL) configurado desde
+       el productor; una vez expirado, el intermediario los descarta.
+    4. Persistencia de mensajes en disco mediante KahaDB.
+
+    Esto garantiza que entre diferentes ejecuciones no queden mensajes
+    residuales de ejecuciones anteriores.
+
+    ─────────────────────────────────────────────────────────
+    IMPORTANTE — Capacidad del canal
+    ─────────────────────────────────────────────────────────
+    El enunciado de la práctica exige que la cola de peticiones de E/S
+    quede acotada a CAPACIDAD_CANAL mensajes simultáneos. Esta propiedad
+    se configura en este fichero añadiendo, dentro de <policyEntries>,
+    una entrada específica para la cola utilizada con una política de
+    limitación de memoria (memoryLimit) y el control de flujo del
+    productor activado (producerFlowControl="true").
+
+    El valor concreto de memoryLimit depende del tamaño de los mensajes
+    serializados de la práctica y es parte del trabajo del equipo
+    dimensionarlo correctamente. Consultar docs/entorno-activemq.md,
+    apartado «Ajuste de la capacidad del canal».
+-->
+<beans
+    xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://activemq.apache.org/schema/core
+    http://activemq.apache.org/schema/core/activemq-core.xsd">
+
+    <!-- Propiedades del entorno (directorio de datos) -->
+    <bean class=
+        "org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+        <property name="locations">
+            <value>file:${activemq.conf}/credentials.properties</value>
+        </property>
+    </bean>
+
+    <!--
+        Configuración del intermediario (broker).
+
+        schedulePeriodForDestinationPurge: cada cuántos milisegundos
+        se comprueba si hay destinos inactivos para eliminar.
+        Valor: 10 000 ms = 10 segundos.
+    -->
+    <broker xmlns="http://activemq.apache.org/schema/core"
+            brokerName="broker-practica3"
+            dataDirectory="${activemq.data}"
+            schedulePeriodForDestinationPurge="10000">
+
+        <!--
+            Política de destinos.
+
+            gcInactiveDestinations: activa la eliminación automática de
+            destinos que no tienen consumidores conectados ni mensajes
+            pendientes tras un periodo de inactividad.
+
+            inactiveTimoutBeforeGC: milisegundos de inactividad antes
+            de eliminar el destino. Valor: 30 000 ms = 30 segundos.
+        -->
+        <destinationPolicy>
+            <policyMap>
+                <policyEntries>
+                    <!-- Política genérica para TODAS las colas (símbolo >) -->
+                    <policyEntry queue=">"
+                                 gcInactiveDestinations="true"
+                                 inactiveTimoutBeforeGC="30000"/>
+                    <!-- Política genérica para TODOS los temas (símbolo >) -->
+                    <policyEntry topic=">"
+                                 gcInactiveDestinations="true"
+                                 inactiveTimoutBeforeGC="30000">
+                        <pendingMessageLimitStrategy>
+                            <constantPendingMessageLimitStrategy
+                                limit="1000"/>
+                        </pendingMessageLimitStrategy>
+                    </policyEntry>
+                    <!--
+                        Aquí debe añadir el equipo una entrada específica
+                        para la cola de peticiones de E/S con la política
+                        de limitación que imponga CAPACIDAD_CANAL mensajes
+                        simultáneos y active producerFlowControl="true".
+                        Ver docs/entorno-activemq.md.
+                    -->
+                </policyEntries>
+            </policyMap>
+        </destinationPolicy>
+
+        <!-- Gestión de la memoria del intermediario -->
+        <systemUsage>
+            <systemUsage>
+                <memoryUsage>
+                    <memoryUsage percentOfJvmHeap="70"/>
+                </memoryUsage>
+                <storeUsage>
+                    <storeUsage limit="100 mb"/>
+                </storeUsage>
+                <tempUsage>
+                    <tempUsage limit="50 mb"/>
+                </tempUsage>
+            </systemUsage>
+        </systemUsage>
+
+        <!-- Persistencia de mensajes en disco con KahaDB -->
+        <persistenceAdapter>
+            <kahaDB directory="${activemq.data}/kahadb"/>
+        </persistenceAdapter>
+
+        <!--
+            Conectores de transporte.
+
+            OpenWire en el puerto 61616: protocolo nativo de ActiveMQ
+            para conexiones JMS desde aplicaciones Java. Se escucha en
+            0.0.0.0 para aceptar también conexiones desde otras máquinas
+            de la red local cuando se trabaje en pareja con broker
+            compartido (ver docs/entorno-activemq.md, Escenario B).
+        -->
+        <transportConnectors>
+            <transportConnector name="openwire"
+                uri="tcp://0.0.0.0:61616?maximumConnections=1000
+                    &amp;wireFormat.maxFrameSize=104857600"/>
+        </transportConnectors>
+
+        <!-- Sin conectores de red (no buscamos otros intermediarios) -->
+        <networkConnectors/>
+
+    </broker>
+
+    <!-- Servidor web integrado (consola de administración en :8161) -->
+    <import resource="jetty.xml"/>
+
+</beans>

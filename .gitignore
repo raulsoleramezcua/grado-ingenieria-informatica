@@ -1,0 +1,67 @@
+# ==============================================================================
+# .gitignore global del monorepo universitario
+# Lenguajes y herramientas: Java, Maven, JavaFX, JADE, C++, CMake, Ninja
+# ==============================================================================
+
+# --- Java / Maven / JavaFX ---
+*.class
+*.jar
+*.war
+*.ear
+target/
+out/
+*.log
+hs_err_pid*
+replay_pid*
+
+# Excepciones para dependencias y wrappers necesarios en el repositorio
+!**/.mvn/wrapper/maven-wrapper.jar
+!IA/practica-1-java-y-jade/parte-2-jade/3-jade.jar
+
+# --- JADE (archivos temporales generados en ejecución) ---
+APDescription.txt
+MTPs-*.txt
+
+# --- C / C++ / CMake / Ninja ---
+*.o
+*.obj
+*.exe
+*.out
+*.app
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.pdb
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+build/
+*.ninja
+.ninja_deps
+.ninja_log
+
+# --- IDEs y editores ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+*.swp
+*.swo
+*~
+
+# --- Sistema operativo y archivos temporales / comprimidos ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.bak
+*.rar
+*.zip

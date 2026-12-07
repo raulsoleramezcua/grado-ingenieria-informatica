@@ -1,0 +1,7 @@
+¿Qué personaje clásico de los videojuegos se muestra aquí?
+Pac-Man
+Kirby
+Q*bert
+Bomberman
+1
+26_PacMan

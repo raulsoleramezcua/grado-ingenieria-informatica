@@ -1,0 +1,7 @@
+¿Qué animal emite este sonido?
+Perro
+Cerdo
+Cabra
+Burro
+2
+77_Cerdo
