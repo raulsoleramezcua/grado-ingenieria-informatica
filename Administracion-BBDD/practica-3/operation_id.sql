@@ -1,0 +1,8 @@
+CREATE SEQUENCE secuencia_id_op START WITH 23 MINVALUE 1 MAXVALUE 999 INCREMENT BY 1;
+
+CREATE OR REPLACE TRIGGER actualizaIdOperation
+BEFORE INSERT ON Operation
+FOR EACH ROW
+BEGIN
+    :new.cod_op := secuencia_id_op.NEXTVAL;
+END;

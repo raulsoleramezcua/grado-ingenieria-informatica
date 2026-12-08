@@ -1,6 +1,6 @@
 # ==============================================================================
 # .gitignore global del monorepo universitario
-# Lenguajes y herramientas: Java, Maven, JavaFX, JADE, C++, CMake, Ninja
+# Lenguajes y herramientas: Java, Maven, JavaFX, JADE, C/C++, CMake, Conan, Python, Jupyter
 # ==============================================================================
 
 # --- Java / Maven / JavaFX ---
@@ -65,3 +65,18 @@ Desktop.ini
 *.bak
 *.rar
 *.zip
+
+# --- Python / Jupyter ---
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+venv/
+.venv/
+env/
+*.egg-info/
+
+# --- Conan ---
+conanbuildinfo.*
+conaninfo.txt
+CMakeUserPresets.json

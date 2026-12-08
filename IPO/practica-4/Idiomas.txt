@@ -1,0 +1,91 @@
+2
+es
+40
+RaúlS.ACorp
+Gestión de citas
+¡Bienvenido!
+Citas
+Añadir
+Eliminar todas
+Ajustes
+Cambiar idioma
+Buscar
+Nombre completo
+Aquí tienes todas tus citas guardadas:
+Fecha:
+Hora:
+Cliente:
+Servicio:
+Modificar
+Eliminar
+Cita eliminada con éxito
+Confirmación
+Se han eliminado todas las citas correctamente
+Añadir Cita
+Modificar Cita
+Añadir Nueva Cita
+Fecha (dd/MM/yyyy)
+Hora (HH:mm)
+Seleccionar servicio
+Corte de cabello
+Teñido
+Peinado
+Guardar
+Cancelar
+Todos los campos son obligatorios.
+Formato de fecha u hora incorrecto.
+Cita guardada con éxito
+Error
+Cerrar
+Idioma:
+Guardar cambios
+Modificar Cita
+Cita modificada con éxito.
+2
+Imagenes/bandera_es.png
+Imagenes/logo_es.png
+en
+40
+RaúlS.ACorp
+Appointment management
+Welcome!
+Appointment
+Add
+Delete all
+Settings
+Change language
+Search
+Full name
+Here you have all your saved appointments:
+Date:
+Time:
+Customer:
+Service:
+Modify
+Delete
+Successfully deleted appointment
+Confirmation
+All citations have been successfully deleted
+Add Appointment
+Modify Appointment
+Add New Appointment
+Date (dd/MM/yyyy)
+Time (HH:mm)
+Select service
+Hair cut
+Had
+Hairstyle
+Save
+Cancel
+All fields are required.
+Incorrect date or time format.
+Appointment saved successfully
+Error
+Close
+Language:
+Save changes
+Modify Appointment
+Appointment successfully modified.
+2
+Imagenes/bandera_en.png
+Imagenes/logo_en.png

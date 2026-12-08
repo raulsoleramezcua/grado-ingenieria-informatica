@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<VBox id="ventanaPrincipal" alignment="TOP_CENTER" prefHeight="893.0" prefWidth="1329.0" spacing="20.0" style="-fx-background-color: Black;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.pr4.ControladorPrincipal">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+   <HBox prefHeight="0.0" prefWidth="1312.0" />
+
+    <!-- Encabezado con el título y el menú -->
+    <AnchorPane prefHeight="62.0" prefWidth="1312.0">
+        <children>
+            <MenuBar fx:id="menuBar" layoutY="-13.0">
+                <menus>
+                    <Menu mnemonicParsing="false" text="Citas">
+                        <items>
+                            <MenuItem onAction="#onOpcionAñadir" text="Añadir" />
+                            <MenuItem onAction="#onOpcionEliminarTodas" text="Eliminar todas" />
+                        </items>
+                    </Menu>
+                    <Menu text="Ajustes">
+                        <items>
+                            <MenuItem onAction="#onOpcionCambiarIdioma" text="Cambiar idioma" />
+                        </items>
+                    </Menu>
+                </menus>
+            </MenuBar>
+        </children>
+    </AnchorPane>
+   <HBox fx:id="Imagen2" alignment="CENTER_RIGHT" prefHeight="214.0" prefWidth="1290.0" style="-fx-background-color: Black;">
+      <children>
+         <ImageView fx:id="Imagen1" fitHeight="23.0" fitWidth="49.0" pickOnBounds="true" preserveRatio="true" />
+      </children>
+   </HBox>
+   <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0">
+      <children>
+         <HBox prefHeight="100.0" prefWidth="200.0" />
+            <Text fx:id="Titulo" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Gestión de citas">
+                <font>
+                    <Font size="36.0" />
+                </font>
+            </Text>
+      </children>
+   </VBox>
+
+    <!-- Barra de herramientas con botón de búsqueda -->
+    <ToolBar fx:id="zonaBotones" nodeOrientation="LEFT_TO_RIGHT" prefHeight="49.0" prefWidth="1226.0" style="-fx-background-color: #b0b176;">
+        <items>
+            <Button id="botonBuscar" fx:id="botonBuscar" layoutX="10.0" layoutY="17.0" onAction="#onBotonbuscarClick" prefHeight="27.0" prefWidth="77.0" style="-fx-border-color: Black;" text="Buscar" />
+            <TextField fx:id="textoBusqueda" prefHeight="26.0" prefWidth="225.0" promptText="Nombre completo" />
+        </items>
+    </ToolBar>
+   <ImageView fx:id="Logo" fitHeight="100.0" fitWidth="196.0" pickOnBounds="true" preserveRatio="true" />
+
+    <!-- Mensajes informativos -->
+    <Text fx:id="Bienvenido" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="¡Bienvenido!">
+        <font>
+            <Font size="24.0" />
+        </font>
+    </Text>
+    <Text fx:id="textoCitas" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Aquí tienes todas tus citas guardadas:">
+        <font>
+            <Font size="24.0" />
+        </font>
+    </Text>
+
+    <!-- Contenedor con scroll para las citas -->
+    <ScrollPane fx:id="scrollCitas" fitToWidth="true" prefHeight="700.0" prefWidth="1289.0" style="-fx-background-color: #ffffff;">
+        <content>
+            <VBox fx:id="contenedorCitas" spacing="10.0" style="-fx-background-color: #f0f0f0;" />
+        </content>
+    </ScrollPane>
+</VBox>

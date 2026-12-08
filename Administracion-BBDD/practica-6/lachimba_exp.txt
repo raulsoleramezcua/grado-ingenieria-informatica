@@ -1,0 +1,6 @@
+userid=GI429/PR429@pr6
+dumpfile=lachimba.dmp
+logfile=lachimba.log
+schemas=GI429
+directory=dtpump_dir
+network_link=lachimba_link

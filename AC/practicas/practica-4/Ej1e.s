@@ -1,0 +1,23 @@
+.data
+v: .word 7,4,23,12,6,20,17,8,3,10,11,23
+.text
+lui t0,%hi(v)
+li a0,0
+li a1,0
+addi t0,t0,%lo(v)
+li a3,0
+li a7,1
+bucle:
+    lw a1,0,t0
+    lw a2,4,t0
+    addi t0,t0,8
+    add a0,a0,a1
+    beq zero,a1,fin
+    addi a3,a3,1
+    add a0,a0,a2
+    beq zero,a2,fin
+    addi a3,a3,1
+    j bucle
+fin:
+    div a0,a0,a3
+    ecall

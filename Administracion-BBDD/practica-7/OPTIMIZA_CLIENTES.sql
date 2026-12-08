@@ -1,0 +1,1 @@
+  CREATE INDEX nombre ON Owner (name,surname1,surname2);

@@ -10,6 +10,14 @@ Repositorio monorepo que reúne las prácticas y proyectos de distintas asignatu
 | Estructuras de Datos | [`EEDD/`](./EEDD/) ([README](./EEDD/README.md)) | C++17, CMake | Desarrollo incremental del sistema *VuelaFlight* usando vectores dinámicos, listas enlazadas, árboles AVL, STL, tablas hash y mallas regulares. |
 | Inteligencia Artificial | [`IA/`](./IA/) ([README](./IA/README.md)) | Java, JADE | Introducción a JADE, algoritmos de búsqueda (BPA y A\*) en MouseRun y jugadores con Minimax y poda Alfa-Beta. |
 | Sistemas Multimedia | [`Multimedia/`](./Multimedia/) ([README](./Multimedia/README.md)) | Java 21, JavaFX 21, Maven | Aplicación interactiva multimedia tipo trivial/quiz con soporte de imágenes, audio, vídeo y multijugador local. |
+| Arquitectura de Computadores | [`AC/`](./AC/) ([README](./AC/README.md)) | Ensamblador RISC-V | Entregas y prácticas de programación en ensamblador RISC-V junto con sus memorias técnicas. |
+| Administración de Bases de Datos | [`Administracion-BBDD/`](./Administracion-BBDD/) ([README](./Administracion-BBDD/README.md)) | Oracle SQL, PL/SQL | Cursores, triggers, usuarios DBA, *database links*, Oracle Data Pump y optimización. |
+| Bases de Datos | [`Bases-de-Datos/`](./Bases-de-Datos/) ([README](./Bases-de-Datos/README.md)) | Oracle SQL | DDL, consultas, agregaciones, manipulación DML y vistas. |
+| Diseño de Algoritmos | [`DALG/`](./DALG/) ([README](./DALG/README.md)) | C, CMake | Divide y vencerás, algoritmos voraces, programación dinámica y vuelta atrás. |
+| Informática Gráfica y Visualización | [`IGV/`](./IGV/) ([README](./IGV/README.md)) | C++, OpenGL, CMake, Conan | Escenas 3D, cámaras, mallas, iluminación, texturas y proyecto final documentado. |
+| Interacción Persona-Ordenador | [`IPO/`](./IPO/) ([README](./IPO/README.md)) | Java 22, JavaFX 23, Maven | Aplicación de gestión de citas internacionalizada (español, inglés e italiano). |
+| Minería Web | [`Mineria-Web/`](./Mineria-Web/) ([README](./Mineria-Web/README.md)) | Documentación técnica | Informes, memorias y código documentado de las prácticas 1–3. |
+| Procesamiento de Lenguaje Natural | [`PLN/`](./PLN/) ([README](./PLN/README.md)) | Python, Jupyter, PyTorch, Transformers | Notebooks de procesamiento de texto y proyecto final de análisis de sentimiento con stacking de Transformers. |
 
 ## Índice de carpetas y prácticas
 
@@ -31,6 +39,28 @@ Repositorio monorepo que reúne las prácticas y proyectos de distintas asignatu
   - [`practica-3-juegos-adversario/`](./IA/practica-3-juegos-adversario/) — Minimax y poda Alfa-Beta
 - [`Multimedia/`](./Multimedia/)
   - [`proyecto-multimedia/`](./Multimedia/proyecto-multimedia/) — Juego multimedia interactivo en JavaFX
+- [`AC/`](./AC/)
+  - [`entregas/`](./AC/entregas/) — Entregas oficiales de las prácticas 1–5 (`.s` y `.docx`)
+  - [`practicas/`](./AC/practicas/) — Colección de ejercicios prácticos 1–5 en RISC-V
+- [`Administracion-BBDD/`](./Administracion-BBDD/)
+  - [`practica-2/`](./Administracion-BBDD/practica-2/) · [`practica-3/`](./Administracion-BBDD/practica-3/) · [`practica-4/`](./Administracion-BBDD/practica-4/) · [`practica-5/`](./Administracion-BBDD/practica-5/) · [`practica-6/`](./Administracion-BBDD/practica-6/) · [`practica-7/`](./Administracion-BBDD/practica-7/) — PL/SQL, triggers, DBA, database links, Data Pump y optimización
+- [`Bases-de-Datos/`](./Bases-de-Datos/)
+  - [`practica-1/`](./Bases-de-Datos/practica-1/) · [`practica-2/`](./Bases-de-Datos/practica-2/) · [`practica-3/`](./Bases-de-Datos/practica-3/) · [`practica-4/`](./Bases-de-Datos/practica-4/) · [`practica-5/`](./Bases-de-Datos/practica-5/) — DDL, consultas SQL, DML y vistas
+- [`DALG/`](./DALG/)
+  - [`practica-1-divide-y-venceras/`](./DALG/practica-1-divide-y-venceras/) — Ordenación con Divide y Vencerás
+  - [`practica-2-voraces/`](./DALG/practica-2-voraces/) — Algoritmos voraces
+  - [`practica-3-programacion-dinamica/`](./DALG/practica-3-programacion-dinamica/) — Programación dinámica
+  - [`practica-4-vuelta-atras/`](./DALG/practica-4-vuelta-atras/) — Vuelta atrás (*backtracking*)
+- [`IGV/`](./IGV/)
+  - [`practica-1/`](./IGV/practica-1/) · [`practica-2a/`](./IGV/practica-2a/) · [`practica-3a/`](./IGV/practica-3a/) · [`practica-3b/`](./IGV/practica-3b/) · [`practica-4/`](./IGV/practica-4/) — Prácticas de OpenGL / C++
+  - [`proyecto-final/`](./IGV/proyecto-final/) — Proyecto final (código, documentación PDF y vídeo)
+- [`IPO/`](./IPO/)
+  - [`practica-4/`](./IPO/practica-4/) — Gestor de citas internacionalizado en JavaFX
+- [`Mineria-Web/`](./Mineria-Web/)
+  - [`practica-1/`](./Mineria-Web/practica-1/) · [`practica-2/`](./Mineria-Web/practica-2/) · [`practica-3/`](./Mineria-Web/practica-3/) — Informes y memorias
+- [`PLN/`](./PLN/)
+  - [`practicas/`](./PLN/practicas/) — Notebooks de prácticas 1–4
+  - [`proyecto-final/`](./PLN/proyecto-final/) — Pipeline de stacking de Transformers y datos
 
 ## Archivos excluidos (`.gitignore`)
 

@@ -1,0 +1,14 @@
+.data
+
+.text
+li a7,1
+li a0,0
+li a1,500
+li a2,1
+bucle:
+    add a0,a0,a2
+    addi a2,a2,2
+    addi,a1,a1,-1
+    blt zero,a1,bucle
+termina:
+    ecall
