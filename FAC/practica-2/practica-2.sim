@@ -1,0 +1,25 @@
+;introduzca 1 en el primer puerto (00) si quiere restar, y 0 si se quiere realizar una suma.
+
+in 00
+CPI 01
+JC A0
+
+in 01
+mov b,a
+in 02
+SUB b
+JM negativo
+out 03
+htl
+
+negativo: MVI a, FF
+out 03
+hlt
+
+A0: in 01
+mov b,a
+in 02
+ADD b
+out 03
+hlt
+

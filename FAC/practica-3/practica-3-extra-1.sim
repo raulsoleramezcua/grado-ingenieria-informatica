@@ -1,0 +1,13 @@
+;80,40,20,10,8,4,2,1.
+
+in 00
+bucle: RRC
+out 00
+cpi 02 
+JNC bucle
+
+bucle2: RLC
+out 00
+cpi 80
+JNZ bucle2
+JNC bucle

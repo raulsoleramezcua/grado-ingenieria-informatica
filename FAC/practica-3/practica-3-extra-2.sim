@@ -1,0 +1,50 @@
+
+;primera posicion: bit mas significativo del primer puerto (00)
+
+bucle:in 00
+RRC
+out 00
+cpi 02 
+JNC bucle
+
+sui 01
+out 00
+adi 01
+out 01
+sui 01
+out 01
+adi 01
+out 02
+sui 01
+out 02
+adi 01
+out 03
+sui 01
+out 03
+adi 01
+out 04
+
+bucle2: out 04
+RLC
+out 04
+cpi 80
+JNZ bucle2
+
+sui 80
+out 04
+adi 80
+out 03
+sui 80
+out 03
+adi 80
+out 02
+sui 80
+out 02
+adi 80
+out 01
+sui 80
+out 01
+adi 80
+out 00
+
+JNZ bucle

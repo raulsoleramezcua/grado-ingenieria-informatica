@@ -18,6 +18,10 @@ Repositorio monorepo que reúne las prácticas y proyectos de distintas asignatu
 | Interacción Persona-Ordenador | [`IPO/`](./IPO/) ([README](./IPO/README.md)) | Java 22, JavaFX 23, Maven | Aplicación de gestión de citas internacionalizada (español, inglés e italiano). |
 | Minería Web | [`Mineria-Web/`](./Mineria-Web/) ([README](./Mineria-Web/README.md)) | Documentación técnica | Informes, memorias y código documentado de las prácticas 1–3. |
 | Procesamiento de Lenguaje Natural | [`PLN/`](./PLN/) ([README](./PLN/README.md)) | Python, Jupyter, PyTorch, Transformers | Notebooks de procesamiento de texto y proyecto final de análisis de sentimiento con stacking de Transformers. |
+| Fundamentos de Arquitectura de Computadores | [`FAC/`](./FAC/) ([README](./FAC/README.md)) | Ensamblador Intel 8085 | Prácticas y ejercicios en ensamblador 8085 (`.sim`). |
+| Fundamentos de Programación | [`FP/`](./FP/) ([README](./FP/README.md)) | C++ | Colección progresiva de ejercicios desde lo básico hasta punteros (`01` a `09`). |
+| Metaheurísticas | [`Metaheuristicas/`](./Metaheuristicas/) ([README](./Metaheuristicas/README.md)) | Java | Seminario y prácticas sobre TSP (Greedy, Búsqueda Local, Búsqueda Tabú y Algoritmos Genéticos). |
+| Programación Orientada a Objetos | [`POO/`](./POO/) ([README](./POO/README.md)) | C++14, CMake | Diseño orientado a objetos, excepciones, asociación y composición de clases. |
 
 ## Índice de carpetas y prácticas
 
@@ -61,6 +65,14 @@ Repositorio monorepo que reúne las prácticas y proyectos de distintas asignatu
 - [`PLN/`](./PLN/)
   - [`practicas/`](./PLN/practicas/) — Notebooks de prácticas 1–4
   - [`proyecto-final/`](./PLN/proyecto-final/) — Pipeline de stacking de Transformers y datos
+- [`FAC/`](./FAC/)
+  - [`practica-1/`](./FAC/practica-1/) · [`practica-2/`](./FAC/practica-2/) · [`practica-3/`](./FAC/practica-3/) — Prácticas en ensamblador 8085
+- [`FP/`](./FP/)
+  - [`01-basicos-y-secuenciales/`](./FP/01-basicos-y-secuenciales/) → [`09-punteros/`](./FP/09-punteros/) — 9 bloques de ejercicios ordenados por complejidad
+- [`Metaheuristicas/`](./Metaheuristicas/)
+  - [`seminario-2/`](./Metaheuristicas/seminario-2/) · [`practica-1/`](./Metaheuristicas/practica-1/) · [`practica-2/`](./Metaheuristicas/practica-2/) — Trayectoria, búsqueda tabú y algoritmos genéticos sobre TSP
+- [`POO/`](./POO/)
+  - [`practica-1/`](./POO/practica-1/) · [`practica-3/`](./POO/practica-3/) · [`practica-4/`](./POO/practica-4/) — Clases, excepciones, composición y agregación en C++
 
 ## Archivos excluidos (`.gitignore`)
 

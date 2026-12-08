@@ -1,0 +1,64 @@
+;coloque los numeros en los puertos 0,1,2,4.
+IN 00
+mov b,a
+IN 01
+mov c,a
+in 02
+mov d,a
+in 04
+
+cmp b
+JNZ noigual1
+cmp c
+JNZ noigual2
+cmp d
+JNZ noigual3
+MVI a,FF
+out 03
+hlt
+
+noigual1: JC menorAB
+cmp c
+jc menorAC
+noigual2: JC menorAC
+cmp d
+jc menorAD
+noigual3: JC menorAD
+out 03
+hlt
+
+menorAD: mov a,d
+out 03
+hlt
+
+menorAC: mov a,c
+CMP d
+JC menorCD2
+out 03
+hlt
+
+menorCD2: mov a,d
+out 03
+hlt
+
+menorAB: mov a,b
+CMP c
+JC menorBC
+CMP d
+JC menorCD3
+out 03
+hlt
+
+menorBC: mov a,c
+CMP d
+JC menorCD
+out 03 
+hlt
+
+menorCD: mov a,d
+out 03
+hlt
+
+menorCD3: mov a,d
+out 03
+hlt

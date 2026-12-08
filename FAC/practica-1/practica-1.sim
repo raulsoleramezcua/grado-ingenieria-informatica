@@ -1,0 +1,17 @@
+IN 00
+mov b,a
+IN 01
+CMP b
+JZ mismo 
+JC menor
+out 03
+hlt
+
+mismo: MVI a, FF
+out 03
+hlt
+
+
+menor: mov a,b
+out 03
+hlt

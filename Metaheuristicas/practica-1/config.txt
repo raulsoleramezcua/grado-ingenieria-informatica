@@ -1,0 +1,11 @@
+archivos:a280.tsp ch130.tsp d18512.tsp pr144.tsp u1060.tsp
+semillas:77691602 02166977 69160277 16027769 77021669
+algoritmos:GreedyAleatorio BusquedaLocalDelMejor BusquedaTabu
+k:5
+iteraciones:5000
+tamInicialEntorno:0.08
+frecuencia:0.1
+reduccion:0.1
+empeoramiento:0.05
+tenencia:10
+oscilacion:0.5

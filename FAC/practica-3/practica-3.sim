@@ -1,0 +1,12 @@
+;introduzca el valor 80h en el puerto 00.
+in 00
+bucle: RRC
+out 00
+cpi 02 
+JNC bucle
+
+bucle2: RLC
+out 00
+cpi 80
+JNZ bucle2
+JNC bucle

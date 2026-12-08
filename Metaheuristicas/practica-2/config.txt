@@ -1,0 +1,16 @@
+archivos:a280.tsp ch130.tsp d18512.tsp pr144.tsp u1060.tsp
+semillas:77691602 02166977 69160277
+algoritmos:Estacionario
+k:5
+iteraciones:50000
+tiempo:60000
+cruce:OX2 MOC
+m:100
+e:1 2
+kBest:2 3
+kWorst:3
+probMuta:10
+probCruce:70
+por:0.8
+kBestEst:2
+kWorstEst:2
