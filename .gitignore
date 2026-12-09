@@ -70,6 +70,7 @@ Desktop.ini
 __pycache__/
 *.py[cod]
 *$py.class
+*.pkl
 .ipynb_checkpoints/
 venv/
 .venv/
